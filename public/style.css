@@ -1,0 +1,33 @@
+/* Rang badalne ke liye sirf yeh 4 values change karein */
+:root{--blue:#2438d9;--sun:#ffc531;--ink:#14163b;--paper:#f7f8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.6 Figtree,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3,strong,.brand{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1}
+h1{font-size:clamp(2.6rem,7vw,5.5rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:2rem}
+a{color:inherit}
+nav,.hero,.results,section,footer{padding-inline:max(5vw,calc((100% - 1150px)/2))}
+nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding-block:1.2rem;background:var(--blue);color:#fff}
+nav a{text-decoration:none;margin-right:1.2rem}
+.brand{font-size:1.4rem}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;align-items:center;padding-block:4rem 5rem;background:var(--blue);color:#fff}
+.hero p{margin:1.5rem 0 2rem;max-width:34rem;font-size:1.2rem}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);border:0;border-radius:99px;padding:.9rem 1.8rem;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.pic{background:linear-gradient(135deg,var(--sun),#ff8a3d);aspect-ratio:4/3;border-radius:14px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.portrait{aspect-ratio:4/5;border-radius:999px 999px 14px 14px}
+.results{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;padding-block:2rem;background:var(--sun)}
+.results strong{font-size:3rem;margin-right:.6rem}
+section{padding-block:5rem}
+.service{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1.6rem 0;border-top:2px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.grid h3{margin:1rem 0 .3rem}
+.about{font-size:1.5rem;max-width:45rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;background:var(--ink);color:#fff}
+form{display:grid;gap:1rem}
+input,textarea{width:100%;margin-top:.3rem;padding:.8rem;border:0;border-radius:8px;font:inherit}
+:focus-visible{outline:3px solid #ff8a3d;outline-offset:2px}
+footer{padding-block:1.5rem}
+@media(max-width:760px){.hero,.contact,.service{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

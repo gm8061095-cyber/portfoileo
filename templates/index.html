@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.name }} | {{ site.role }}</title>
+<meta name="description" content="{{ site.intro }}">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="#">{{ site.name }}</a>
+  <div><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>{{ site.headline }}</h1>
+    <p>{{ site.intro }}</p>
+    <a class="btn" href="#contact">Start a project</a>
+  </div>
+  <figure class="pic portrait"><img src="/{{ site.photo }}" alt="{{ site.name }}" onerror="this.remove()"></figure>
+</header>
+
+{% if results %}
+<div class="results">
+  {% for number, label in results %}<p><strong>{{ number }}</strong>{{ label }}</p>{% endfor %}
+</div>
+{% endif %}
+
+<section id="services">
+  <h2>What I can do for you</h2>
+  {% for title, text in services %}
+  <div class="service"><h3>{{ title }}</h3><p>{{ text }}</p></div>
+  {% endfor %}
+</section>
+
+<section id="work">
+  <h2>Selected work</h2>
+  <div class="grid">
+    {% for title, text, image in projects %}
+    <article>
+      <figure class="pic"><img src="/{{ image }}" alt="{{ title }}" loading="lazy" onerror="this.remove()"></figure>
+      <h3>{{ title }}</h3><p>{{ text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>About me</h2>
+  <p class="about">{{ site.about }}</p>
+</section>
+
+<section id="contact" class="contact">
+  <div>
+    <h2>Tell me about your business</h2>
+    <p>Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+  </div>
+  <form id="form">
+    <label>Your name <input name="name" required></label>
+    <label>What do you need? <textarea name="message" rows="4" required></textarea></label>
+    <button class="btn">Send on WhatsApp</button>
+  </form>
+</section>
+
+<footer>{{ site.name }}, {{ site.role }}</footer>
+
+<script>
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const text = `Hi, I am ${d.get("name")}. ${d.get("message")}`;
+  location.href = "https://wa.me/" + {{ site.whatsapp|tojson }} + "?text=" + encodeURIComponent(text);
+});
+</script>
+</body>
+</html>
